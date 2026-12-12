@@ -472,6 +472,83 @@ td{border-top-color:var(--hy-hair)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Review Race ---------- */
+.rr-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 16px;margin-bottom:14px;color:#F4F7FB;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(212,175,55,.30),transparent 60%),var(--hy-navy,#0E2A47);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 36px -18px rgba(15,36,69,.6)}
+.rr-kick{font-family:var(--hy-cond);font-weight:700;font-size:13px;letter-spacing:.2em;color:#E9C866}
+.rr-big{font-family:var(--hy-cond);font-weight:700;font-size:40px;line-height:1.02;letter-spacing:.02em;margin-top:4px;text-transform:uppercase}
+.rr-sub{font-size:13.5px;color:rgba(244,247,251,.75);margin-top:4px}
+.rr-prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.rr-prize{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rr-prize b{font-family:var(--hy-cond);font-size:24px;line-height:1}
+.rr-prize span:last-child{font-family:var(--hy-cond);font-size:11.5px;letter-spacing:.14em;opacity:.7;text-transform:uppercase}
+.rr-extra{display:flex;flex-direction:column;gap:3px;margin-top:12px;font-size:12.5px;color:rgba(244,247,251,.82)}
+.rr-medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;font-family:var(--hy-cond);font-weight:700;font-size:12px;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.15),0 3px 8px -3px rgba(0,0,0,.35)}
+.rr-medal.m1{background:linear-gradient(160deg,#F4D97B,#C9A227 55%,#A47F12);color:#4A3600}
+.rr-medal.m2{background:linear-gradient(160deg,#EEF2F6,#B4BFCB 55%,#8C98A6);color:#2B3440}
+.rr-medal.m3{background:linear-gradient(160deg,#E8B48A,#B87333 55%,#8E5523);color:#3A1E06}
+.rr-me .rr-merow{display:flex;align-items:center;gap:14px}
+.rr-rank{font-family:var(--hy-cond);font-weight:700;font-size:44px;line-height:1;color:var(--navy);min-width:58px}
+.rr-rank small{font-size:24px;opacity:.55;margin-right:1px}
+.rr-goal{margin-top:12px;font-size:15px;font-weight:600;line-height:1.4}
+.rr-bar{height:10px;border-radius:99px;background:rgba(14,26,43,.08);overflow:hidden;margin-top:12px}
+.rr-bar div{height:100%;border-radius:99px;background:var(--hy-ok,#1E7F4F);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rr-barlbl{font-size:12.5px;color:var(--faint);margin-top:6px}
+.rr-streak{display:flex;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(224,96,32,.10);color:#8A3A0C;font-size:13.5px}
+.rr-flame{width:15px;height:15px;fill:#E0602A;flex:none;vertical-align:-2px;margin-left:3px}
+.rr-streak .rr-flame{width:20px;height:20px;margin:0}
+.rr-crown{width:15px;height:15px;fill:#C9A227;vertical-align:-2px;margin:0 3px}
+.rr-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rr-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px 5px 5px;border-radius:99px;
+  background:rgba(14,26,43,.05);color:rgba(19,26,34,.38)}
+.rr-badge b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:rgba(14,26,43,.08);font-family:var(--hy-cond);font-size:12px;padding:0 4px}
+.rr-badge.on{background:rgba(201,162,39,.16);color:#6B5208}
+.rr-badge.on b{background:linear-gradient(160deg,#F4D97B,#C9A227);color:#4A3600}
+.rr-podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;gap:8px}
+.rr-pcol{display:flex;flex-direction:column;align-items:center;min-width:0}
+.rr-pname{font-weight:700;font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr-pcount{font-family:var(--hy-cond);font-weight:700;font-size:30px;line-height:1.05;color:var(--navy)}
+.rr-block{width:100%;border-radius:16px 16px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px;margin-top:6px;
+  font-family:var(--hy-cond);font-weight:700;font-size:15px;letter-spacing:.04em;animation:rrRise .7s cubic-bezier(.2,.8,.2,1) both}
+.rr-pcol.p1 .rr-block{height:118px;background:linear-gradient(180deg,rgba(201,162,39,.30),rgba(201,162,39,.10));color:#6B5208}
+.rr-pcol.p2 .rr-block{height:92px;background:linear-gradient(180deg,rgba(140,152,166,.30),rgba(140,152,166,.10));color:#3B4652;animation-delay:.08s}
+.rr-pcol.p3 .rr-block{height:74px;background:linear-gradient(180deg,rgba(184,115,51,.28),rgba(184,115,51,.09));color:#6A3A12;animation-delay:.16s}
+.rr-pcol.me .rr-pname{color:var(--blue)}
+@keyframes rrRise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.rr-mvp{display:flex;gap:12px;align-items:center;font-size:14.5px}
+.rr-mvpic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;flex:none;background:linear-gradient(160deg,#F4D97B,#C9A227);color:#4A3600;font-size:20px}
+.rr-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px}
+.rr-row+.rr-row{border-top:1px solid var(--hy-hair,rgba(14,26,43,.08))}
+.rr-row.me{background:rgba(37,99,214,.08);border-top-color:transparent}
+.rr-row.me+.rr-row{border-top-color:transparent}
+.rr-rk{width:26px;display:grid;place-items:center;font-family:var(--hy-cond);font-weight:700;font-size:16px;color:var(--faint);flex:none}
+.rr-nm{flex:1;min-width:0;font-weight:600;font-size:15px}
+.rr-nm em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-left:2px}
+.rr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.rr-mini{display:block;height:4px;border-radius:9px;background:rgba(14,26,43,.06);margin-top:6px;overflow:hidden}
+.rr-mini span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2E6FA3,#7FB2DC)}
+.rr-ct{font-family:var(--hy-cond);font-size:22px;color:var(--navy);min-width:28px;text-align:right}
+.rr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--faint);margin:-4px 4px 14px}
+.rr-feed{padding:12px 14px}
+.rr-feedtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rr-feedtop span{font-size:12.5px;color:var(--faint);white-space:nowrap}
+.rr-quote{margin-top:6px;font-size:14px;line-height:1.5;color:#2A3542;font-style:italic}
+.rr-howhead{all:unset;cursor:pointer;display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px}
+.rr-chev{font-size:22px;line-height:1;color:var(--faint);transition:transform .2s}
+.rr-steps{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.rr-step{display:flex;gap:12px;font-size:14.5px;line-height:1.5}
+.rr-step i{font-style:normal;flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hy-navy,#0E2A47);color:#fff;font-family:var(--hy-cond);font-weight:700;font-size:14px;margin-top:1px}
+.rr-say{background:rgba(37,99,214,.07);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+.rr-rules{margin:0;padding-left:20px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:6px}
+.rr-hrow{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14.5px}
+.rr-tag{font-family:var(--hy-cond);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#B4501C;background:rgba(224,96,42,.12);border-radius:6px;padding:2px 6px}
+.rr-tease{display:flex;align-items:center;gap:12px;cursor:pointer;color:#F4F7FB;border:none!important;
+  background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.32),transparent 60%),var(--hy-navy,#0E2A47)!important}
+.rr-tease b{font-family:var(--hy-cond);font-size:18px;letter-spacing:.04em}
+.tabs button .rr-newdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E0364F;margin-left:6px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -592,6 +669,231 @@ const byInitials=(name)=>{const p=String(name||'').trim().split(/\s+/).filter(Bo
 const IcStock=()=>html`<svg viewBox="0 0 24 24"><path d="M3 4h18M3 12h18M3 20h18"/><rect x="6" y="6" width="5" height="4"/><rect x="13" y="14" width="5" height="4"/></svg>`;
 const IcCount=()=>html`<svg viewBox="0 0 24 24"><path d="M5 5v14M9 5v14M13 5v14M17 5v14M3 17L21 7"/></svg>`;
 
+// ===== Review Race — shared scoring. Keep this block IDENTICAL in Staff Book and Managers Book. =====
+// One doc: gyrocity/reviewcontest = { settings, round, reviews:[...], history:[...] }
+// A review counts if it's a real guest review that names the staff member — any star rating.
+const RR_DOC='reviewcontest';
+const RR_DEF={days:15,prizes:[150,75,40],floorMin:5,floorPerk:'Free staff meal',drawAmt:25,streakBonus:25,start:''};
+const RR_PLATFORMS=[{id:'google',label:'Google'},{id:'yelp',label:'Yelp'},{id:'tripadvisor',label:'TripAdvisor'},{id:'other',label:'Other'}];
+const RR_MILES=[{n:1,t:'On the board'},{n:5,t:'Meal earned'},{n:10,t:'Fan favorite'},{n:20,t:'Legend'}];
+const rrISO=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const rrParse=(s)=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
+const rrAdd=(s,n)=>{const d=rrParse(s);d.setDate(d.getDate()+n);return rrISO(d);};
+const rrFmt=(s)=>s?rrParse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+const rrToday=()=>rrISO(new Date());
+const rrMoney=(n)=>'$'+(Math.round(Number(n)||0)).toLocaleString();
+const rrPlat=(id)=>(RR_PLATFORMS.find(p=>p.id===id)||{label:id||'Other'}).label;
+function rrSettings(c){const s={...RR_DEF,...((c&&c.settings)||{})};s.prizes=[0,1,2].map(i=>Number((s.prizes||[])[i])||0);return s;}
+// Round runs start … start+days-1 (inclusive). `end` is the first day of the NEXT round.
+function rrWindow(c){const s=rrSettings(c);const start=s.start||rrToday();const end=rrAdd(start,Number(s.days)||15);return {start,end,last:rrAdd(end,-1)};}
+const rrDaysLeft=(c,today)=>Math.round((rrParse(rrWindow(c).end)-rrParse(today||rrToday()))/864e5);
+function rrRoundReviews(c){const {start,end}=rrWindow(c);return ((c&&c.reviews)||[]).filter(r=>r&&r.date>=start&&r.date<end);}
+// Standings: most reviews wins; a tie goes to whoever reached that number first.
+function rrStandings(c){
+  const by={};
+  for(const r of rrRoundReviews(c)){
+    const k=r.empId||('n:'+r.name);
+    const p=by[k]||(by[k]={key:k,empId:r.empId||null,name:r.name,store:r.store,count:0,stamps:[]});
+    p.count++;p.stamps.push(r.date+'|'+String(r.addedAt||0).padStart(15,'0'));p.name=r.name||p.name;p.store=r.store||p.store;
+  }
+  const list=Object.values(by).map(p=>{p.stamps.sort();p.reached=p.stamps[p.stamps.length-1];return p;});
+  list.sort((a,b)=>b.count-a.count||a.reached.localeCompare(b.reached)||String(a.name).localeCompare(String(b.name)));
+  list.forEach((p,i)=>{p.rank=i+1;});
+  return list;
+}
+const rrLastRound=(c)=>{const h=(c&&c.history)||[];return h.length?h[h.length-1]:null;};
+const rrPrevTopKeys=(c)=>{const l=rrLastRound(c);return l?(l.top||[]).map(t=>t.key||t.empId):[];};
+// What the round pays out if it ended right now.
+function rrPayout(c,list){
+  const s=rrSettings(c);const prev=rrPrevTopKeys(c);
+  const top=(list||rrStandings(c)).slice(0,3).filter(p=>p.count>0).map((p,i)=>({key:p.key,empId:p.empId,name:p.name,store:p.store,count:p.count,place:i+1,
+    prize:s.prizes[i]||0,streak:prev.includes(p.key)?(Number(s.streakBonus)||0):0}));
+  const topKeys=top.map(t=>t.key);
+  const floor=(list||rrStandings(c)).filter(p=>p.count>=(Number(s.floorMin)||5)).map(p=>({key:p.key,empId:p.empId,name:p.name,count:p.count}));
+  const drawPool=floor.filter(p=>!topKeys.includes(p.key));
+  const cash=top.reduce((a,t)=>a+t.prize+t.streak,0)+(drawPool.length?(Number(s.drawAmt)||0):0);
+  return {top,floor,drawPool,cash};
+}
+// Reviews in the last 7 days (this round) — the weekly shout-out.
+function rrWeekMvp(c,today){
+  const t=today||rrToday();const from=rrAdd(t,-6);const by={};
+  for(const r of rrRoundReviews(c)){if(r.date<from||r.date>t)continue;const k=r.empId||('n:'+r.name);
+    const p=by[k]||(by[k]={key:k,name:r.name,count:0});p.count++;}
+  const l=Object.values(by).sort((a,b)=>b.count-a.count);
+  return l.length&&(l.length===1||l[0].count>l[1].count)?l[0]:null;
+}
+const rrNextMile=(n)=>RR_MILES.find(m=>m.n>n)||null;
+const rrMileFor=(n)=>[...RR_MILES].reverse().find(m=>m.n<=n)||null;
+
+// ===== Review Race — staff view (read-only; reviews are added from the Managers Book) =====
+const rrMedal=(place,size)=>html`<span class=${'rr-medal m'+place} style=${size?{width:size+'px',height:size+'px',fontSize:Math.round(size*.45)+'px'}:null}>${place}</span>`;
+const IcCrown=()=>html`<svg class="rr-crown" viewBox="0 0 24 24" aria-label="Last round's champ"><path d="M3 18h18l-1.6-9.2-4.9 4.2L12 5.5 9.5 13 4.6 8.8z"/></svg>`;
+const IcFlame=()=>html`<svg class="rr-flame" viewBox="0 0 24 24"><path d="M12 2c1 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 22a5.5 5.5 0 0 1-5.5-5.6c0-2.6 1.4-4.2 2.6-5.4.3 1.7 1 2.8 2.2 3.4C11 11.4 10.7 6.4 12 2z"/></svg>`;
+const RR_STORE_COL={astoria:'#0E2A47',macdougal:'#1F5F52'};
+
+function ReviewRace({rr,myUid,authed}){
+  const [howPick,setHow]=useState(null);   // null = automatic: open on a first visit, or before round 1 starts
+  const [firstVisit]=useState(()=>{try{return !localStorage.getItem('gc-rr-seen');}catch(e){return true;}});
+  useEffect(()=>{try{localStorage.setItem('gc-rr-seen','1');}catch(e){}},[]);
+  const [allFeed,setAllFeed]=useState(false);
+
+  if(rr===null)return html`<div class="muted" style="text-align:center;padding:30px 0">Loading the Review Race…</div>`;
+  const c=rr&&rr.data||null;
+  const s=rrSettings(c);
+  const started=!!(c&&s.start);
+  const today=rrToday();
+  const {start,last}=rrWindow(c);
+  const left=started?rrDaysLeft(c,today):null;
+  const round=(c&&c.round)||1;
+  const list=started?rrStandings(c):[];
+  const myKey=myUid||('n:'+authed);
+  const me=list.find(p=>p.key===myKey||(!p.empId&&p.name===authed))||null;
+  const myN=me?me.count:0;
+  const prevTop=rrPrevTopKeys(c);
+  const onStreak=prevTop.includes(myKey);
+  const lastRound=rrLastRound(c);
+  const champKey=lastRound&&lastRound.top&&lastRound.top[0]?(lastRound.top[0].key||lastRound.top[0].empId):null;
+  const top=[1,2,3].map(n=>list.find(p=>p.rank===n&&p.count>0)||null);
+  const maxN=list.length?list[0].count:1;
+  const mvp=started?rrWeekMvp(c,today):null;
+  const floorMin=Number(s.floorMin)||5;
+  const prizeTotal=s.prizes[0]+s.prizes[1]+s.prizes[2];
+  const how=howPick===null?(firstVisit||!started):howPick;
+
+  // what does it take to move up?
+  let goal='';
+  if(!started)goal='The first round kicks off soon. Start asking guests now — reviews from day one count.';
+  else if(left<=0)goal='This round is over. Final standings are being checked — winners get paid shortly.';
+  else if(!me){const third=top[2];goal=third?`Get ${third.count+1} review${third.count+1===1?'':'s'} to crack the top 3.`:'Nobody has 3rd place yet. One review puts you on the podium.';}
+  else if(me.rank===1){const second=list[1];const lead=second?me.count-second.count:me.count;
+    goal=lead>0?`You're in the lead by ${lead}. Keep it!`:`You're tied at the top and got there first. One more breaks the tie.`;}
+  else{const target=me.rank<=3?list[me.rank-2]:list[2];const need=target.count-me.count+1;
+    goal=me.rank<=3?`${need} more to pass ${target.name.split(' ')[0]} for #${me.rank-1}.`:`${need} more to pass ${target.name.split(' ')[0]} and make the top 3.`;}
+
+  const nextMile=rrNextMile(myN);
+  const feed=((c&&c.reviews)||[]).filter(r=>r.date>=start).slice().sort((a,b)=>(b.date+String(b.addedAt||0).padStart(15,'0')).localeCompare(a.date+String(a.addedAt||0).padStart(15,'0')));
+  const feedShown=allFeed?feed:feed.slice(0,5);
+  const hist=((c&&c.history)||[]).slice().reverse();
+
+  const howCard=html`
+    <div class="card rr-how">
+      <button class="rr-howhead" onClick=${()=>setHow(!how)}>
+        <span><b style="font-size:16px">How it works</b><span class="muted" style="display:block;margin-top:2px">${how?'Tap to close':'Prizes, rules, and how to get reviews'}</span></span>
+        <span class="rr-chev" style=${{transform:how?'rotate(180deg)':'none'}}>⌄</span>
+      </button>
+      ${how&&html`
+        <div class="rr-steps">
+          <div class="rr-step"><i>1</i><div><b>Give great service and ask for a review.</b> Tell every guest your name and ask them to leave us a review on Google or Yelp.</div></div>
+          <div class="rr-step"><i>2</i><div><b>Every real review that mentions you by name counts.</b> Any star rating counts, so just give great service and ask.</div></div>
+          <div class="rr-step"><i>3</i><div><b>We update the board every week.</b> We go through the new reviews and add them here. If a guest named you and it's missing after the update, tell a manager.</div></div>
+          <div class="rr-step"><i>4</i><div><b>Every ${s.days} days the round ends.</b> The top 3 get paid: <b>${rrMoney(s.prizes[0])}</b> for 1st, <b>${rrMoney(s.prizes[1])}</b> for 2nd, <b>${rrMoney(s.prizes[2])}</b> for 3rd. If there's a tie, whoever got to that number first wins it.</div></div>
+          <div class="rr-step"><i>5</i><div><b>Hit ${floorMin} reviews and you win too.</b> ${s.floorPerk||'A free staff meal'}. If you hit ${floorMin} but don't make the top 3, you also go into a <b>${rrMoney(s.drawAmt)} draw</b>.</div></div>
+          <div class="rr-step"><i>6</i><div><b>Stay on top and earn a streak bonus.</b> Finish in the top 3 two rounds in a row and get <b>+${rrMoney(s.streakBonus)}</b> on top of your prize.</div></div>
+        </div>
+        <div class="lbl" style="margin:16px 0 8px">How to ask</div>
+        <div class="rr-say">“Thanks for coming in! If you have a minute, would you leave us a review on Google? I'm <b>${(authed||'').split(' ')[0]||'___'}</b> — feel free to mention me.”</div>
+        <div class="muted" style="margin-top:8px">Say your name when you greet them, so they remember it when they write the review.</div>
+        <div class="lbl" style="margin:16px 0 8px">Play fair</div>
+        <ul class="rr-rules">
+          <li>Reviews must come from <b>real guests</b>. Don't write your own reviews, and don't ask friends or family to.</li>
+          <li><b>Never</b> give a guest a discount, freebie, or anything else for a review.</li>
+          <li>Ask <b>every</b> guest, not just the happy ones. Never tell anyone what rating to give or what to write.</li>
+          <li>Breaking these rules gets you removed from the round. Google can also delete our reviews, so it hurts everyone.</li>
+        </ul>
+      `}
+    </div>`;
+
+  return html`
+    <${Fragment}>
+      <div class="rr-hero">
+        <div class="rr-kick">REVIEW RACE${started?' · ROUND '+round:''}</div>
+        <div class="rr-big">${!started?'Starting soon':left>1?left+' days left':left===1?'Last day!':'Round over'}</div>
+        <div class="rr-sub">${started?`${rrFmt(start)} – ${rrFmt(last)} · ${rrMoney(prizeTotal)} up for grabs`:`${rrMoney(prizeTotal)} every ${s.days} days for the top 3`}</div>
+        <div class="rr-prizes">
+          ${[0,1,2].map(i=>html`<div class="rr-prize" key=${i}>${rrMedal(i+1,30)}<b>${rrMoney(s.prizes[i])}</b><span>${['1st','2nd','3rd'][i]}</span></div>`)}
+        </div>
+        <div class="rr-extra"><span>Hit ${floorMin} → ${s.floorPerk||'free meal'} + ${rrMoney(s.drawAmt)} draw</span><span>Top 3 twice in a row → +${rrMoney(s.streakBonus)}</span></div>
+      </div>
+
+      ${rr&&rr.err&&html`<div class="banner info" style="margin-bottom:14px">The leaderboard is still being set up — check back soon. The rules below are live.</div>`}
+
+      ${started&&html`
+        <div class="card rr-me">
+          <div class="rr-merow">
+            <div class="rr-rank">${me?html`<small>#</small>${me.rank}`:'—'}</div>
+            <div style="flex:1;min-width:0">
+              <div class="lbl" style="margin-bottom:3px">You this round</div>
+              <div style="font-size:22px;font-weight:700;line-height:1.1">${myN} review${myN===1?'':'s'}</div>
+            </div>
+            ${me&&me.rank<=3&&me.count>0?rrMedal(me.rank,40):''}
+          </div>
+          <div class="rr-goal">${goal}</div>
+          <div class="rr-bar"><div style=${{width:Math.min(100,myN/floorMin*100)+'%'}}></div></div>
+          <div class="rr-barlbl">${myN>=floorMin?html`<b style="color:var(--green)">${s.floorPerk||'Free meal'} earned ✓</b>${me&&me.rank>3?' · you\'re in the draw':''}`:html`${myN} of ${floorMin} for ${(s.floorPerk||'a free meal').toLowerCase()} + the draw`}</div>
+          ${onStreak&&html`<div class="rr-streak">${IcFlame()} <span><b>You're on a streak.</b> Finish top 3 again for +${rrMoney(s.streakBonus)}.</span></div>`}
+          <div class="rr-badges">
+            ${RR_MILES.map(m=>html`<span class=${'rr-badge'+(myN>=m.n?' on':'')} key=${m.n}><b>${m.n}</b>${m.t}</span>`)}
+          </div>
+          ${nextMile&&myN>0&&html`<div class="muted" style="margin-top:8px;font-size:12.5px">${nextMile.n-myN} more for “${nextMile.t}”</div>`}
+        </div>
+
+        <div class="card rr-podcard">
+          <div class="lbl" style="text-align:center;margin-bottom:12px">Top 3 right now</div>
+          <div class="rr-podium">
+            ${[2,1,3].map(pl=>{const p=top[pl-1];return html`
+              <div class=${'rr-pcol p'+pl+(p&&p.key===myKey?' me':'')} key=${pl}>
+                <div class="rr-pname">${p?html`${p.key===champKey?IcCrown():''}${p.name.split(' ')[0]}`:html`<span style="opacity:.5">Open</span>`}</div>
+                <div class="rr-pcount">${p?p.count:'–'}</div>
+                <div class="rr-block">${rrMedal(pl,pl===1?38:32)}<span>${rrMoney(s.prizes[pl-1])}</span></div>
+              </div>`;})}
+          </div>
+        </div>
+
+        ${mvp&&html`<div class="card rr-mvp"><span class="rr-mvpic">★</span><div><div class="lbl" style="margin-bottom:2px">MVP this week</div><b>${mvp.name}</b> · ${mvp.count} review${mvp.count===1?'':'s'} in the last 7 days</div></div>`}
+
+        <div class="lbl" style="margin:6px 2px 10px">Leaderboard</div>
+        ${list.length?html`
+          <div class="card" style="padding:6px 6px">
+            ${list.map(p=>html`
+              <div class=${'rr-row'+(p.key===myKey?' me':'')} key=${p.key}>
+                <span class="rr-rk">${p.rank<=3?rrMedal(p.rank,24):p.rank}</span>
+                <span class="rr-nm">
+                  <span class="rr-dot" style=${{background:RR_STORE_COL[p.store]||'#8A94A0'}}></span>
+                  ${p.name}${p.key===myKey?html` <em>you</em>`:''}${p.key===champKey?IcCrown():''}${prevTop.includes(p.key)&&p.rank<=3?IcFlame():''}
+                  <span class="rr-mini"><span style=${{width:Math.max(6,p.count/maxN*100)+'%'}}></span></span>
+                </span>
+                <b class="rr-ct">${p.count}</b>
+              </div>`)}
+          </div>
+          <div class="rr-legend"><span><span class="rr-dot" style="background:#0E2A47"></span>Astoria</span><span><span class="rr-dot" style="background:#1F5F52"></span>MacDougal</span><span>${IcCrown()} last round's champ</span><span>${IcFlame()} on a streak</span></div>
+        `:html`<div class="card center muted" style="padding:22px 16px">No reviews on the board yet this round. The first one takes the lead!</div>`}
+
+        ${feed.length>0&&html`
+          <div class="lbl" style="margin:18px 2px 10px">Shout-outs from guests</div>
+          ${feedShown.map(r=>html`
+            <div class="card rr-feed" key=${r.id}>
+              <div class="rr-feedtop"><b>${r.name}</b><span>${rrPlat(r.platform)} · ${rrFmt(r.date)}</span></div>
+              ${r.note?html`<div class="rr-quote">“${r.note}”</div>`:''}
+            </div>`)}
+          ${feed.length>5&&html`<button class="ghost" style="width:100%;padding:8px 0 16px" onClick=${()=>setAllFeed(!allFeed)}>${allFeed?'Show less':'Show all '+feed.length}</button>`}
+        `}
+      `}
+
+      ${howCard}
+
+      ${hist.length>0&&html`
+        <div class="lbl" style="margin:18px 2px 10px">Hall of fame</div>
+        ${hist.map(h2=>html`
+          <div class="card" style="padding:12px 14px" key=${h2.round}>
+            <div class="rr-feedtop" style="margin-bottom:8px"><b>Round ${h2.round}</b><span>${rrFmt(h2.start)} – ${rrFmt(rrAdd(h2.end,-1))}</span></div>
+            ${(h2.top||[]).map(t=>html`<div class="rr-hrow" key=${t.place}>${rrMedal(t.place,22)}<span style="flex:1">${t.name}${t.streak?html` <span class="rr-tag">streak</span>`:''}</span><span class="muted">${t.count} reviews</span></div>`)}
+            ${h2.draw&&html`<div class="muted" style="margin-top:6px;font-size:12.5px">${rrMoney(h2.drawAmt)} draw winner: <b>${h2.draw.name}</b></div>`}
+          </div>`)}
+      `}
+    <//>`;
+}
+
+
 function App(){
   const [store,setStore]=useState(localStorage.getItem('gc-store')||'astoria');
   const [tab,setTab]=useState('week');
@@ -621,6 +923,8 @@ function App(){
   const [ideaSending,setIdeaSending]=useState(false);
   // game
   const [scores,setScores]=useState(null);
+  // review race (gyrocity/reviewcontest — written from the Managers Book)
+  const [rr,setRr]=useState(null);
   const [g,setG]=useState({on:false,over:false,score:0,layers:[],cur:null});
   const gRef=useRef(null);
   const loopRef=useRef(null);
@@ -678,7 +982,9 @@ function App(){
     const um=onSnapshot(D('meta'),(s)=>{setMeta(s.exists()?s.data():{});},()=>setConnected(false));
     const gs=onSnapshot(D('gamescores'),(s)=>{setScores(s.exists()?(s.data().best||{}):{});},()=>{});
     const cm=onSnapshot(D('staffcomments'),(s)=>{setComments(s.exists()?(s.data().list||[]):[]);},()=>{});
-    return ()=>{um();gs();cm();};
+    // Review Race: a read problem here only shows a note on that tab — never the global offline banner.
+    const rv=onSnapshot(D(RR_DOC),(s)=>{setRr({data:s.exists()?s.data():null});},()=>setRr({data:null,err:true}));
+    return ()=>{um();gs();cm();rv();};
   },[authed]);
   // real login: map the signed-in account (uid = employee id) back to a name
   useEffect(()=>{
@@ -1065,6 +1371,16 @@ function App(){
   useEffect(()=>{if(tab!=='game'&&gRef.current){gRef.current.on=false;cancelAnimationFrame(loopRef.current);}},[tab]);
 
   // ===== render =====
+  const rrNew=tab!=='reviews'&&(()=>{try{return !localStorage.getItem('gc-rr-seen');}catch(e){return false;}})();
+  const rrTease=(()=>{
+    const c=rr&&rr.data;if(!c||!c.settings||!c.settings.start)return null;
+    const left=rrDaysLeft(c);if(left<=0)return null;
+    const me=rrStandings(c).find(p=>p.key===myUid);const s=rrSettings(c);
+    return html`<div class="card rr-tease" onClick=${()=>{setTab('reviews');window.scrollTo(0,0);}}>
+      ${rrMedal(me&&me.rank<=3?me.rank:1,34)}
+      <div style="flex:1;min-width:0"><b>REVIEW RACE</b><div style="font-size:13px;opacity:.8">${me?`You're #${me.rank} with ${me.count} review${me.count===1?'':'s'}`:`${rrMoney(s.prizes[0]+s.prizes[1]+s.prizes[2])} for the top 3`} · ${left===1?'last day':left+' days left'}</div></div>
+      <span style="font-size:22px;opacity:.7">›</span></div>`;
+  })();
   const showWk=tab==='avail'||tab==='week';
   const header=html`
     <div class="hdr">
@@ -1091,8 +1407,8 @@ function App(){
             <button class="arrow" onClick=${()=>setMonday(shiftMonday(monday,1))}>›</button>
           </div>`}
         <div class="tabs">
-          ${[['week','Schedule'],['avail','My availability'],['foodie','Foodie'],['inv','Uploads'],['backyard','Backyard'],['idea','Comments'],['game','Game']].map(([id,label])=>html`
-            <button class=${tab===id?'on':''} onClick=${()=>setTab(id)}>${label}</button>`)}
+          ${[['week','Schedule'],['reviews','Review Race'],['avail','My availability'],['foodie','Foodie'],['inv','Uploads'],['backyard','Backyard'],['idea','Comments'],['game','Game']].map(([id,label])=>html`
+            <button class=${tab===id?'on':''} onClick=${()=>setTab(id)}>${label}${id==='reviews'&&rrNew?html`<span class="rr-newdot"></span>`:''}</button>`)}
         </div>
       </div>
       <div class="meander"></div>
@@ -1595,7 +1911,8 @@ function App(){
       <div class="wrap">
         ${connected===false&&html`<div class="banner err"><b>Can't reach the database.</b> Check your internet connection.</div>`}
         ${err&&html`<div class="banner err">${err}</div>`}
-        ${tab==='foodie'?foodieTab:tab==='inv'?invTab:tab==='backyard'?backyardTab:tab==='avail'?availTab:tab==='game'?gameTab:tab==='idea'?ideaTab:weekTab}
+        ${tab==='week'&&rrTease}
+        ${tab==='reviews'?html`<${ReviewRace} rr=${rr} myUid=${myUid} authed=${authed} />`:tab==='foodie'?foodieTab:tab==='inv'?invTab:tab==='backyard'?backyardTab:tab==='avail'?availTab:tab==='game'?gameTab:tab==='idea'?ideaTab:weekTab}
       </div>
       ${storeSignal}
       ${toast&&html`<div class="toast">${toast}</div>`}
