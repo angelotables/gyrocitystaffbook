@@ -744,6 +744,7 @@ function ReviewRace({rr,myUid,authed}){
   const today=rrToday();
   const {start,last}=rrWindow(c);
   const left=started?rrDaysLeft(c,today):null;
+  const upcoming=started&&today<rrWindow(c).start;
   const round=(c&&c.round)||1;
   const list=started?rrStandings(c):[];
   const myKey=myUid||('n:'+authed);
@@ -762,6 +763,7 @@ function ReviewRace({rr,myUid,authed}){
   // what does it take to move up?
   let goal='';
   if(!started)goal='The first round kicks off soon. Start asking guests now — reviews from day one count.';
+  else if(upcoming)goal=`Round ${round} starts ${rrFmt(start)}. Reviews from that day on count — start asking now so you're ready.`;
   else if(left<=0)goal='This round is over. Final standings are being checked — winners get paid shortly.';
   else if(!me){const third=top[2];goal=third?`Get ${third.count+1} review${third.count+1===1?'':'s'} to crack the top 3.`:'Nobody has 3rd place yet. One review puts you on the podium.';}
   else if(me.rank===1){const second=list[1];const lead=second?me.count-second.count:me.count;
@@ -798,7 +800,7 @@ function ReviewRace({rr,myUid,authed}){
     <${Fragment}>
       <div class="rr-hero">
         <div class="rr-kick">REVIEW RACE${started?' · ROUND '+round:''}</div>
-        <div class="rr-big">${!started?'Starting soon':left>1?left+' days left':left===1?'Last day!':'Round over'}</div>
+        <div class="rr-big">${!started?'Starting soon':upcoming?'Starts '+rrFmt(start):left>1?left+' days left':left===1?'Last day!':'Round over'}</div>
         <div class="rr-sub">${started?`${rrFmt(start)} – ${rrFmt(last)} · ${rrMoney(prizeTotal)} up for grabs`:`${rrMoney(prizeTotal)} every ${s.days} days for the top 3`}</div>
         <div class="rr-prizes">
           ${[0,1,2].map(i=>html`<div class="rr-prize" key=${i}>${rrMedal(i+1,30)}<b>${rrMoney(s.prizes[i])}</b><span>${['1st','2nd','3rd'][i]}</span></div>`)}
@@ -806,7 +808,7 @@ function ReviewRace({rr,myUid,authed}){
         <div class="rr-extra"><span>Hit ${floorMin} → ${s.floorPerk||'free meal'} + ${rrMoney(s.drawAmt)} draw</span></div>
       </div>
 
-      ${rr&&rr.err&&html`<div class="banner info" style="margin-bottom:14px">The leaderboard is still being set up — check back soon. The rules below are live.</div>`}
+      ${rr&&rr.err&&html`<div class="banner info" style="margin-bottom:14px">The leaderboard isn't connected yet — check back soon. The rules below are live.<div style="font-size:11px;opacity:.6;margin-top:4px">Code: ${String(rr.err)}</div></div>`}
 
       ${started&&html`
         <div class="card rr-me">
@@ -973,7 +975,7 @@ function App(){
     const gs=onSnapshot(D('gamescores'),(s)=>{setScores(s.exists()?(s.data().best||{}):{});},()=>{});
     const cm=onSnapshot(D('staffcomments'),(s)=>{setComments(s.exists()?(s.data().list||[]):[]);},()=>{});
     // Review Race: a read problem here only shows a note on that tab — never the global offline banner.
-    const rv=onSnapshot(D(RR_DOC),(s)=>{setRr({data:s.exists()?s.data():null});},()=>setRr({data:null,err:true}));
+    const rv=onSnapshot(D(RR_DOC),(s)=>{setRr({data:s.exists()?s.data():null});},(e)=>setRr({data:null,err:(e&&e.code)||'error'}));
     return ()=>{um();gs();cm();rv();};
   },[authed]);
   // real login: map the signed-in account (uid = employee id) back to a name
