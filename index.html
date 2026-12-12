@@ -673,9 +673,9 @@ const IcCount=()=>html`<svg viewBox="0 0 24 24"><path d="M5 5v14M9 5v14M13 5v14M
 // One doc: gyrocity/reviewcontest = { settings, round, reviews:[...], history:[...] }
 // A review counts if it's a real guest review that names the staff member — 5-star reviews only.
 const RR_DOC='reviewcontest';
-const RR_DEF={days:30,prizes:[300,100,50],floorMin:5,floorPerk:'Free staff meal',drawAmt:25,streakBonus:0,start:''};
+const RR_DEF={days:30,prizes:[300,100,50],floorMin:0,floorPerk:'',drawAmt:0,streakBonus:0,start:''};
 const RR_PLATFORMS=[{id:'google',label:'Google'},{id:'yelp',label:'Yelp'},{id:'tripadvisor',label:'TripAdvisor'},{id:'other',label:'Other'}];
-const RR_MILES=[{n:1,t:'On the board'},{n:5,t:'Meal earned'},{n:10,t:'Fan favorite'},{n:20,t:'Legend'}];
+const RR_MILES=[{n:1,t:'On the board'},{n:5,t:'Rising star'},{n:10,t:'Fan favorite'},{n:20,t:'Legend'}];
 const rrISO=(d)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const rrParse=(s)=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
 const rrAdd=(s,n)=>{const d=rrParse(s);d.setDate(d.getDate()+n);return rrISO(d);};
@@ -709,9 +709,8 @@ function rrPayout(c,list){
   const top=(list||rrStandings(c)).slice(0,3).filter(p=>p.count>0).map((p,i)=>({key:p.key,empId:p.empId,name:p.name,store:p.store,count:p.count,place:i+1,
     prize:s.prizes[i]||0,streak:0}));  // streak bonus is off for now
   const topKeys=top.map(t=>t.key);
-  const floor=(list||rrStandings(c)).filter(p=>p.count>=(Number(s.floorMin)||5)).map(p=>({key:p.key,empId:p.empId,name:p.name,count:p.count}));
-  const drawPool=floor.filter(p=>!topKeys.includes(p.key));
-  const cash=top.reduce((a,t)=>a+t.prize+t.streak,0)+(drawPool.length?(Number(s.drawAmt)||0):0);
+  const floor=[],drawPool=[];  // top 3 only — no minimum perk or draw
+  const cash=top.reduce((a,t)=>a+t.prize+t.streak,0);
   return {top,floor,drawPool,cash};
 }
 // Reviews in the last 7 days (this round) — the weekly shout-out.
@@ -756,7 +755,6 @@ function ReviewRace({rr,myUid,authed}){
   const top=[1,2,3].map(n=>list.find(p=>p.rank===n&&p.count>0)||null);
   const maxN=list.length?list[0].count:1;
   const mvp=started?rrWeekMvp(c,today):null;
-  const floorMin=Number(s.floorMin)||5;
   const prizeTotal=s.prizes[0]+s.prizes[1]+s.prizes[2];
   const how=howPick===null?(firstVisit||!started):howPick;
 
@@ -788,7 +786,6 @@ function ReviewRace({rr,myUid,authed}){
           <div class="rr-step"><i>2</i><div><b>Every 5-star review that mentions you by name counts.</b> Reviews under 5 stars don't count, so make every guest's visit a 5-star one.</div></div>
           <div class="rr-step"><i>3</i><div><b>We update the board every week.</b> We go through the new reviews and add them here. If a guest named you and it's missing after the update, tell a manager.</div></div>
           <div class="rr-step"><i>4</i><div><b>Every ${s.days} days the round ends.</b> The top 3 get paid: <b>${rrMoney(s.prizes[0])}</b> for 1st, <b>${rrMoney(s.prizes[1])}</b> for 2nd, <b>${rrMoney(s.prizes[2])}</b> for 3rd. If there's a tie, whoever got to that number first wins it.</div></div>
-          <div class="rr-step"><i>5</i><div><b>Hit ${floorMin} reviews and you win too.</b> ${s.floorPerk||'A free staff meal'}. If you hit ${floorMin} but don't make the top 3, you also go into a <b>${rrMoney(s.drawAmt)} draw</b>.</div></div>
         </div>
         <div class="lbl" style="margin:16px 0 8px">How to ask</div>
         <div class="rr-say">“Thanks for coming in! If you have a minute, would you leave us a review on Google? I'm <b>${(authed||'').split(' ')[0]||'___'}</b> — feel free to mention me.”</div>
@@ -805,7 +802,6 @@ function ReviewRace({rr,myUid,authed}){
         <div class="rr-prizes">
           ${[0,1,2].map(i=>html`<div class="rr-prize" key=${i}>${rrMedal(i+1,30)}<b>${rrMoney(s.prizes[i])}</b><span>${['1st','2nd','3rd'][i]}</span></div>`)}
         </div>
-        <div class="rr-extra"><span>Hit ${floorMin} → ${s.floorPerk||'free meal'} + ${rrMoney(s.drawAmt)} draw</span></div>
       </div>
 
       ${rr&&rr.err&&html`<div class="banner info" style="margin-bottom:14px">The leaderboard isn't connected yet — check back soon. The rules below are live.<div style="font-size:11px;opacity:.6;margin-top:4px">Code: ${String(rr.err)}</div></div>`}
@@ -821,8 +817,6 @@ function ReviewRace({rr,myUid,authed}){
             ${me&&me.rank<=3&&me.count>0?rrMedal(me.rank,40):''}
           </div>
           <div class="rr-goal">${goal}</div>
-          <div class="rr-bar"><div style=${{width:Math.min(100,myN/floorMin*100)+'%'}}></div></div>
-          <div class="rr-barlbl">${myN>=floorMin?html`<b style="color:var(--green)">${s.floorPerk||'Free meal'} earned ✓</b>${me&&me.rank>3?' · you\'re in the draw':''}`:html`${myN} of ${floorMin} for ${(s.floorPerk||'a free meal').toLowerCase()} + the draw`}</div>
           <div class="rr-badges">
             ${RR_MILES.map(m=>html`<span class=${'rr-badge'+(myN>=m.n?' on':'')} key=${m.n}><b>${m.n}</b>${m.t}</span>`)}
           </div>
@@ -879,7 +873,6 @@ function ReviewRace({rr,myUid,authed}){
           <div class="card" style="padding:12px 14px" key=${h2.round}>
             <div class="rr-feedtop" style="margin-bottom:8px"><b>Round ${h2.round}</b><span>${rrFmt(h2.start)} – ${rrFmt(rrAdd(h2.end,-1))}</span></div>
             ${(h2.top||[]).map(t=>html`<div class="rr-hrow" key=${t.place}>${rrMedal(t.place,22)}<span style="flex:1">${t.name}</span><span class="muted">${t.count} reviews</span></div>`)}
-            ${h2.draw&&html`<div class="muted" style="margin-top:6px;font-size:12.5px">${rrMoney(h2.drawAmt)} draw winner: <b>${h2.draw.name}</b></div>`}
           </div>`)}
       `}
     <//>`;
