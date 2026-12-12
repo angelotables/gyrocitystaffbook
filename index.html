@@ -671,7 +671,7 @@ const IcCount=()=>html`<svg viewBox="0 0 24 24"><path d="M5 5v14M9 5v14M13 5v14M
 
 // ===== Review Race — shared scoring. Keep this block IDENTICAL in Staff Book and Managers Book. =====
 // One doc: gyrocity/reviewcontest = { settings, round, reviews:[...], history:[...] }
-// A review counts if it's a real guest review that names the staff member — any star rating.
+// A review counts if it's a real guest review that names the staff member — 5-star reviews only.
 const RR_DOC='reviewcontest';
 const RR_DEF={days:30,prizes:[300,100,50],floorMin:5,floorPerk:'Free staff meal',drawAmt:25,streakBonus:0,start:''};
 const RR_PLATFORMS=[{id:'google',label:'Google'},{id:'yelp',label:'Yelp'},{id:'tripadvisor',label:'TripAdvisor'},{id:'other',label:'Other'}];
@@ -783,7 +783,7 @@ function ReviewRace({rr,myUid,authed}){
       ${how&&html`
         <div class="rr-steps">
           <div class="rr-step"><i>1</i><div><b>Give great service and ask for a review.</b> Tell every guest your name and ask them to leave us a review on Google or Yelp.</div></div>
-          <div class="rr-step"><i>2</i><div><b>Every real review that mentions you by name counts.</b> Any star rating counts, so just give great service and ask.</div></div>
+          <div class="rr-step"><i>2</i><div><b>Every 5-star review that mentions you by name counts.</b> Reviews under 5 stars don't count, so make every guest's visit a 5-star one.</div></div>
           <div class="rr-step"><i>3</i><div><b>We update the board every week.</b> We go through the new reviews and add them here. If a guest named you and it's missing after the update, tell a manager.</div></div>
           <div class="rr-step"><i>4</i><div><b>Every ${s.days} days the round ends.</b> The top 3 get paid: <b>${rrMoney(s.prizes[0])}</b> for 1st, <b>${rrMoney(s.prizes[1])}</b> for 2nd, <b>${rrMoney(s.prizes[2])}</b> for 3rd. If there's a tie, whoever got to that number first wins it.</div></div>
           <div class="rr-step"><i>5</i><div><b>Hit ${floorMin} reviews and you win too.</b> ${s.floorPerk||'A free staff meal'}. If you hit ${floorMin} but don't make the top 3, you also go into a <b>${rrMoney(s.drawAmt)} draw</b>.</div></div>
