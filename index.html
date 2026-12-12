@@ -548,7 +548,9 @@ td{border-top-color:var(--hy-hair)}
 .rr-tease{display:flex;align-items:center;gap:12px;cursor:pointer;color:#F4F7FB;border:none!important;
   background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.32),transparent 60%),var(--hy-navy,#0E2A47)!important}
 .rr-tease b{font-family:var(--hy-cond);font-size:18px;letter-spacing:.04em}
-.tabs button .rr-newdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E0364F;margin-left:6px;vertical-align:2px}
+.tabs button .rr-newdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#E0364F;margin-left:7px;vertical-align:2px;
+  box-shadow:0 0 0 0 rgba(224,54,79,.6);animation:rrDot 1.6s ease-out infinite}
+@keyframes rrDot{0%{box-shadow:0 0 0 0 rgba(224,54,79,.55)}70%{box-shadow:0 0 0 9px rgba(224,54,79,0)}100%{box-shadow:0 0 0 0 rgba(224,54,79,0)}}
 </style>
 </head>
 <body>
@@ -730,10 +732,14 @@ const IcCrown=()=>html`<svg class="rr-crown" viewBox="0 0 24 24" aria-label="Las
 const IcFlame=()=>html`<svg class="rr-flame" viewBox="0 0 24 24"><path d="M12 2c1 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 22a5.5 5.5 0 0 1-5.5-5.6c0-2.6 1.4-4.2 2.6-5.4.3 1.7 1 2.8 2.2 3.4C11 11.4 10.7 6.4 12 2z"/></svg>`;
 const RR_STORE_COL={astoria:'#0E2A47',macdougal:'#1F5F52'};
 
+// Red dot on the tab: shows until the staff member opens the tab — again for every new round.
+const rrDotKey=(c)=>'gc-rr-dot:'+((c&&c.settings&&c.settings.start)?(c.round||1)+':'+c.settings.start:'soon');
 function ReviewRace({rr,myUid,authed}){
   const [howPick,setHow]=useState(null);   // null = automatic: open on a first visit, or before round 1 starts
   const [firstVisit]=useState(()=>{try{return !localStorage.getItem('gc-rr-seen');}catch(e){return true;}});
   useEffect(()=>{try{localStorage.setItem('gc-rr-seen','1');}catch(e){}},[]);
+  const dotKey=rrDotKey(rr&&rr.data);
+  useEffect(()=>{if(rr===null)return;try{localStorage.setItem(dotKey,'1');}catch(e){}},[dotKey,rr===null]);
   const [allFeed,setAllFeed]=useState(false);
 
   if(rr===null)return html`<div class="muted" style="text-align:center;padding:30px 0">Loading the Review Race…</div>`;
@@ -1356,7 +1362,7 @@ function App(){
   useEffect(()=>{if(tab!=='game'&&gRef.current){gRef.current.on=false;cancelAnimationFrame(loopRef.current);}},[tab]);
 
   // ===== render =====
-  const rrNew=tab!=='reviews'&&(()=>{try{return !localStorage.getItem('gc-rr-seen');}catch(e){return false;}})();
+  const rrNew=tab!=='reviews'&&rr!==null&&(()=>{try{return !localStorage.getItem(rrDotKey(rr&&rr.data));}catch(e){return false;}})();
   const rrTease=(()=>{
     const c=rr&&rr.data;if(!c||!c.settings||!c.settings.start)return null;
     const left=rrDaysLeft(c);if(left<=0)return null;
