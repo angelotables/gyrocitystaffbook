@@ -857,7 +857,7 @@ function ReviewRace({rr,myUid,authed}){
                 <b class="rr-ct">${p.count}</b>
               </div>`)}
           </div>
-          <div class="rr-legend"><span><span class="rr-dot" style="background:#0E2A47"></span>Astoria</span><span><span class="rr-dot" style="background:#1F5F52"></span>MacDougal</span><span>${IcCrown()} last round's champ</span></div>
+          <div class="rr-legend"><span><span class="rr-dot" style="background:#0E2A47"></span>Astoria</span><span><span class="rr-dot" style="background:#1F5F52"></span>MacDougal</span>${champKey?html`<span>${IcCrown()} last round's champ</span>`:''}</div>
         `:html`<div class="card center muted" style="padding:22px 16px">No reviews on the board yet this round. The first one takes the lead!</div>`}
 
         ${feed.length>0&&html`
